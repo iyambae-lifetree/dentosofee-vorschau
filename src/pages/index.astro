@@ -19,8 +19,6 @@ const fragenAuswahl = [1, 3, 4, 6].map((i) => faq[i]);
         <h1>{start.h1a} <em>{start.h1b}</em></h1>
         <p class="untertitel">{start.untertitel}</p>
         <p>{start.absaetze[0]}</p>
-        <p style="margin-top:16px">{start.kernEinleitung}</p>
-        <p class="kern">{start.kern}</p>
         <div class="knoepfe">
           <BuchungsLink text={cta.button} />
           <a class="btn ghost" href={url('dentosophie/')}>Mehr über Dentosophie</a>
@@ -37,12 +35,6 @@ const fragenAuswahl = [1, 3, 4, 6].map((i) => faq[i]);
     <div class="wrap">
       {start.absaetze.slice(1).map((a) => <p>{a}</p>)}
     </div>
-  </div>
-
-  <div class="trust">
-    <ul class="wrap">
-      {start.vertrauen.map((v) => <li><b>{v.marke}</b> {v.text}</li>)}
-    </ul>
   </div>
 
   <section aria-labelledby="wege-titel">
@@ -79,8 +71,6 @@ const fragenAuswahl = [1, 3, 4, 6].map((i) => faq[i]);
       <div>
         <h2 id="dento-titel">Was ist Dentosophie?</h2>
         <p>Im Mundraum laufen drei Funktionen ganz unbewusst ab: Kauen, Schlucken und Atmen. Mit einem individuell angepassten, weichen Silikonkissen, dem Balancer, übst du diese Funktionen Schritt für Schritt wieder physiologisch ein, also so, wie dein Körper es vorgesehen hat.</p>
-        <p class="zitat">„Ein satterer Biss, gelöstere Verspannungen, eine aufrechtere Haltung.“</p>
-        <p style="margin-top:10px;color:var(--muted)">So beschreiben viele Menschen, was sie mit der Zeit erleben.</p>
         <a class="mehr" href={url('dentosophie/')}>Mehr über Dentosophie</a>
       </div>
       <div>
@@ -102,7 +92,7 @@ const fragenAuswahl = [1, 3, 4, 6].map((i) => faq[i]);
         <a class="mehr" href={url('dentosophie/#fragen')}>Alle Fragen und Antworten</a>
       </div>
       <div class="preis">
-        <h3>Preise, klar und offen</h3>
+        <h2>Preise</h2>
         <div class="zeile"><span>Dentosophie Erwachsene<small>ca. 6 Monate · 4–5 Termine</small></span><span>1.000&nbsp;€</span></div>
         <div class="zeile"><span>Dentosophie Kinder<small>ca. 12 Monate · 6–8 Termine</small></span><span>1.500&nbsp;€</span></div>
         <div class="zeile"><span>Ganzheitliche Zahnpflege<small>30 / 60 Minuten</small></span><span>50 / 100&nbsp;€</span></div>
@@ -120,9 +110,8 @@ const fragenAuswahl = [1, 3, 4, 6].map((i) => faq[i]);
       <div>
         <h2 id="ueber-titel">{ueberMich.titel}</h2>
         <p>{ueberMich.absaetze[0]}</p>
-        <p>Ich bin zweifache Mutter und seit mehreren Jahren mit Herzblut auf die funktionellen Zusammenhänge im Mundraum spezialisiert. In meiner selbstständigen Arbeit sehe ich den ganzen Menschen. Meine Begleitung ist funktionell und achtsam.</p>
+        <p>Ich bin Zahnmedizinische Prophylaxe-Assistentin (ZMP) mit über 30 Jahren Erfahrung, zweifache Mutter und seit mehreren Jahren auf die funktionellen Zusammenhänge im Mundraum spezialisiert.</p>
         <p class="leit">{ueberMich.leitsatz}</p>
-        <ul class="chips"><li>ZMP</li><li>30+ Jahre Erfahrung</li><li>Dentosophie</li><li>Ganzheitliche Zahnpflege</li></ul>
         <a class="mehr" href={url('ueber-mich/')}>Mehr über mich</a>
       </div>
     </div>

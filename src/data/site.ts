@@ -1,5 +1,5 @@
 // Zentrale Inhalte der Dentosofee-Vorschau.
-// Grundlage: Spezifikation Phase 1 (§5–§8) und TEXTE-GEGENUEBERSTELLUNG.md (Nr. 1–44, ohne Nr. 27 und 41).
+// Grundlage: Spezifikation Phase 1 (§5–§8) und TEXTE-GEGENUEBERSTELLUNG.md (Nr. 1–63, ohne Nr. 27 und 41).
 // Preise, Fakten und HWG-Formulierungen nur nach Spezifikation ändern.
 
 export const BUCHUNG_URL =
@@ -35,7 +35,7 @@ export const navigation = [
 // Einladungsblock am Seitenende (Nr. 39)
 export const cta = {
   titel: 'Lass uns in Ruhe sprechen.',
-  text: 'Im kostenfreien Vorgespräch schauen wir gemeinsam, ob meine Begleitung zu dir passt. In Ruhe und unverbindlich.',
+  text: 'Im kostenfreien Vorgespräch schauen wir gemeinsam, ob meine Begleitung zu dir passt. Es ist unverbindlich.',
   button: 'Kostenfreies Vorgespräch buchen',
   hinweis: 'Die Online-Buchung öffnet sich in einem neuen Fenster.',
 };
@@ -46,17 +46,9 @@ export const start = {
   h1b: 'Den Menschen im Blick.',
   untertitel: 'Dentosophie · Ganzheitliche Zahnpflege · Praxis in Frankfurt',
   absaetze: [
-    'Schön, dass du hier bist. In meiner Praxis in Frankfurt begleite ich dich dabei, die Zusammenhänge rund um Mund, Kiefer und Atmung zu verstehen und wieder in dein Gleichgewicht zu finden.',
+    'In meiner Praxis in Frankfurt begleite ich dich dabei, die Zusammenhänge rund um Mund, Kiefer und Atmung zu verstehen.',
     'Seit über 30 Jahren arbeite ich in der Zahngesundheit. Je länger ich das tue, desto klarer sehe ich: Zähne lassen sich nicht losgelöst vom übrigen Körper betrachten.',
-    'Bei mir geht es nicht um eine schnelle Behandlung nach Schema. Ich nehme mir Zeit, schaue genau hin und begleite dich so, wie es zu dir passt.',
-  ],
-  kernEinleitung: 'Was du bei mir vor allem spüren sollst:',
-  kern: 'Hier werde ich gesehen. Hier nimmt sich jemand Zeit für mich.',
-  vertrauen: [
-    { marke: '30+', text: 'Jahre Erfahrung' },
-    { marke: 'ZMP', text: 'Zahnmedizinische Prophylaxe-Assistentin' },
-    { marke: '1:1', text: 'Individuelle Begleitung' },
-    { marke: 'FFM', text: 'Praxis in Frankfurt' },
+    'Ich nehme mir Zeit, schaue genau hin und begleite dich so, wie es zu dir passt.',
   ],
   wegeTitel: 'Wo möchtest du anfangen?',
   // Originalsatz aus Miryams Flyer (VORBEREITUNG.md §1)
@@ -65,19 +57,19 @@ export const start = {
   wege: [
     {
       titel: 'Dentosophie',
-      text: 'Kauen, Schlucken und Atmen Schritt für Schritt neu einüben und den Biss harmonisieren. Mein Herzensthema.',
+      text: 'Kauen, Schlucken und Atmen Schritt für Schritt neu einüben und den Biss harmonisieren.',
       link: 'Mehr über Dentosophie',
       pfad: 'dentosophie/',
     },
     {
       titel: 'Ganzheitliche Zahnpflege',
-      text: 'Sanfte Prophylaxe und Pflege, abgestimmt auf dich und deine Zähne.',
+      text: 'Prophylaxe und Pflege nach dem Solo-Konzept, abgestimmt auf dich und deine Zähne.',
       link: 'Zur Zahnpflege',
       pfad: 'leistungen/#zahnpflege',
     },
     {
       titel: 'Über mich',
-      text: 'Über 30 Jahre Erfahrung und ein achtsamer Blick auf den ganzen Menschen.',
+      text: 'Zahnmedizinische Prophylaxe-Assistentin mit über 30 Jahren Erfahrung.',
       link: 'Mehr über mich',
       pfad: 'ueber-mich/',
     },
@@ -87,8 +79,8 @@ export const start = {
 // Dentosophie (§5.2, Nr. 10–19)
 export const dentosophie = {
   einleitung: [
-    'Im Mundraum laufen drei Funktionen ganz unbewusst ab: Kauen, Schlucken und Atmen. Mit einem individuell angepassten, weichen Silikonkissen, dem Balancer, übst du diese Funktionen Schritt für Schritt wieder physiologisch ein, also so, wie dein Körper es vorgesehen hat. So finden sie wieder harmonisch zusammen.',
-    'So lassen sich Disharmonien im Mundraum ausgleichen. Viele Menschen erleben mit der Zeit einen satteren Biss, gelöstere Verspannungen und eine aufrechtere Haltung. Über den geübten Mundschluss stellt sich häufig ganz von selbst die Nasenatmung ein. Viele spüren dann mehr Energie und ein Wohlbefinden, das Körper, Geist und Seele erreicht.',
+    'Im Mundraum laufen drei Funktionen ganz unbewusst ab: Kauen, Schlucken und Atmen. Mit einem individuell angepassten, weichen Silikonkissen, dem Balancer, übst du diese Funktionen Schritt für Schritt wieder physiologisch ein, also so, wie dein Körper es vorgesehen hat.',
+    'Die Schritte bauen aufeinander auf und erstrecken sich über mehrere Monate. Zwischen den Terminen übst du täglich mit dem Balancer.',
   ],
   balancerTitel: 'Der Balancer, dein tägliches Übungsgerät',
   balancerText:
@@ -207,16 +199,16 @@ export const leistungen: Leistung[] = [
     titel: 'Dentosophie',
     kurz: 'Kauen, Schlucken und Atmen Schritt für Schritt neu einüben und den Biss harmonisieren.',
     text: [
-      'Mit einem individuell angepassten, weichen Silikonkissen, dem Balancer, übst du Kauen, Schlucken und Atmen Schritt für Schritt wieder physiologisch ein. Mein Herzensthema.',
+      'Mit einem individuell angepassten, weichen Silikonkissen, dem Balancer, übst du Kauen, Schlucken und Atmen Schritt für Schritt wieder physiologisch ein.',
     ],
     link: { label: 'Mehr über Dentosophie', pfad: 'dentosophie/' },
   },
   {
     id: 'zahnpflege',
     titel: 'Ganzheitliche Zahnpflege',
-    kurz: 'Sanfte Prophylaxe und Pflege, abgestimmt auf dich und deine Zähne.',
+    kurz: 'Prophylaxe und Pflege nach dem Solo-Konzept, abgestimmt auf dich und deine Zähne.',
     text: [
-      'Sanfte, individuelle Begleitung deiner Zahnpflege nach dem Solo-Konzept. Gründlich, achtsam und auf dich abgestimmt.',
+      'Individuelle Begleitung deiner Zahnpflege nach dem Solo-Konzept, gründlich und auf dich abgestimmt.',
     ],
   },
   {
@@ -234,17 +226,17 @@ export const leistungen: Leistung[] = [
   {
     id: 'bowen',
     titel: 'Bowtech / Bowen',
-    kurz: 'Sanfte Impulse, die deinen Körper einladen, in seine Balance zu finden.',
+    kurz: 'Sanfte körperliche Impulse, einzeln oder als Reihe über 5 Wochen.',
     // Übergangstext aus Spezifikation §7.1. TODO: endgültige Kurzbeschreibung von Miryam einsetzen.
     text: [
-      'Sanfte körperliche Impulse, die den Körper einladen, in seine Balance zu finden. Als Kur in einer 5er-Reihe am wirkungsvollsten.',
+      'Sanfte körperliche Impulse. Empfohlen als Reihe: einmal pro Woche über 5 Wochen.',
     ],
     folgt: 'Eine ausführlichere Beschreibung folgt.',
   },
   {
     id: 'fussmassage',
     titel: 'Psychosomatische Energie-Fußmassage',
-    kurz: 'Sanfte, kreisende Berührungen an deinen Füßen. Zeit, in der du zur Ruhe kommst.',
+    kurz: 'Fußmassage mit sanften, kreisenden und streichenden Berührungen.',
     // Text nach Weisung Sāmi-Ra 01.11.2026, Fakten von mario-gueltig.de (Miryams Lehrer), in ihrer Stimme neu geschrieben.
     // TODO Miryam: bestätigen, dass sie Mario Gültig und „Soultouch“ öffentlich nennen will und die Beschreibung so stimmt.
     // Dauer, Fußbad und Preise des Lehrers bewusst nicht übernommen: das ist seine Praxis, nicht ihre.
@@ -316,7 +308,7 @@ export const preise: PreisGruppe[] = [
 ];
 
 // Preisstruktur (Nr. 34–36)
-export const preisEinleitung = 'Hier findest du alle Preise auf einen Blick. Klar und ohne Kleingedrucktes.';
+export const preisEinleitung = 'Hier findest du alle Preise auf einen Blick.';
 export const preisStruktur = [
   'Die erste Dentosophie-Sitzung ist die ausführlichste. Sie hat einen Wert von <strong>780\u00a0€</strong>, der Balancer (80\u00a0€) ist darin enthalten.',
   'Du kannst den Gesamtbetrag auf einmal oder in Raten zahlen. Mit der ersten Zahlung ist dein Platz verbindlich für dich reserviert.',
@@ -339,13 +331,13 @@ export const ueberMich = {
   // den Miryams eigener Text jetzt trägt
   werdegang: [
     'Seit über 30 Jahren arbeite ich im Bereich der zahnmedizinischen Prophylaxe und begleite heute Kinder, Jugendliche und Erwachsene ganzheitlich rund um Mund, Kiefer und Nervensystem.',
-    'Ich bin zweifache Mutter und seit mehreren Jahren mit Herzblut auf die funktionellen Zusammenhänge im Mundraum spezialisiert. In meiner selbstständigen Arbeit sehe ich den ganzen Menschen. Meine Begleitung ist funktionell und achtsam. Sie versteht sich ausdrücklich nicht als medizinische Behandlung, und ich stelle keine Diagnosen.',
+    'Ich bin zweifache Mutter und seit mehreren Jahren auf die funktionellen Zusammenhänge im Mundraum spezialisiert. Meine Begleitung versteht sich ausdrücklich nicht als medizinische Behandlung, und ich stelle keine Diagnosen.',
   ],
   // Originalsatz aus Miryams Flyer
   leitsatz: 'Wenn die Funktionen im Mundraum harmonisch ablaufen, entsteht Raum und natürliche Entspannung.',
   kurzprofil: [
     'ZMP (Zahnmedizinische Prophylaxe-Assistentin)',
-    '30+ Jahre Erfahrung',
+    'über 30 Jahre Erfahrung',
     'Dentosophie & ganzheitliche Zahnpflege',
     'Praxis in Frankfurt',
     'zweifache Mutter',
@@ -355,7 +347,7 @@ export const ueberMich = {
 // Kontakt (§5.4, Nr. 28–29)
 export const kontakt = {
   absaetze: [
-    'Der schönste erste Schritt ist ein <strong>kostenfreies Vorgespräch</strong>. Darin schauen wir gemeinsam, ob und wie Dentosophie oder eine andere Begleitung zu dir passt. In Ruhe und unverbindlich. Deinen Termin buchst du am einfachsten direkt online.',
+    'Am Anfang steht ein <strong>kostenfreies Vorgespräch</strong>. Darin schauen wir gemeinsam, ob und wie Dentosophie oder eine andere Begleitung zu dir passt. Es ist unverbindlich. Deinen Termin buchst du am einfachsten direkt online.',
   ],
 };
 
@@ -367,7 +359,7 @@ export const meta: Record<string, { titel: string; beschreibung: string }> = {
   start: {
     titel: 'Dentosophie und ganzheitliche Zahnpflege in Frankfurt | Dentosofee',
     beschreibung:
-      'Praxis für ganzheitliche Zahngesundheit in Frankfurt: Dentosophie mit dem Balancer, sanfte Zahnpflege und persönliche Begleitung. Kostenfreies Vorgespräch online buchen.',
+      'Praxis für ganzheitliche Zahngesundheit in Frankfurt: Dentosophie mit dem Balancer, ganzheitliche Zahnpflege und persönliche Begleitung. Kostenfreies Vorgespräch online buchen.',
   },
   dentosophie: {
     titel: 'Dentosophie in Frankfurt: Balancer, Ablauf und Fragen | Dentosofee',

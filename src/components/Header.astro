@@ -39,7 +39,12 @@ const pfad = Astro.url.pathname;
       knopf.setAttribute('aria-expanded', String(offen));
       nav.classList.toggle('offen', offen);
     };
-    knopf.addEventListener('click', () => setze(knopf.getAttribute('aria-expanded') !== 'true'));
+    knopf.addEventListener('click', (e) => {
+      const offen = knopf.getAttribute('aria-expanded') !== 'true';
+      setze(offen);
+      // Per Tastatur geöffnet: Fokus ins Menü, denn es steht im Dokument vor dem Knopf.
+      if (offen && e.detail === 0) nav.querySelector('a')?.focus();
+    });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && knopf.getAttribute('aria-expanded') === 'true') { setze(false); knopf.focus(); }
     });

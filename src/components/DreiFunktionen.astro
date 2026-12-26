@@ -27,16 +27,14 @@
   .k-schlucken circle { fill: var(--teal); fill-opacity: .22; }
   .k-atmen circle { fill: var(--gold); fill-opacity: .38; }
   text { font-family: var(--serif); font-style: italic; font-size: 21px; fill: var(--ink); text-anchor: middle; }
-  text.mitte { font-size: 15px; fill: var(--gold-text); }
+  text.mitte { font-size: 16px; fill: #14302a; }
 
   @media (prefers-reduced-motion: no-preference) {
-    /* Ein Moment: die drei Kreise finden zusammen, danach atmet das Ganze ruhig. */
+    /* Ein Moment: die drei Kreise finden zusammen, danach steht das Bild still. */
     .kreis { animation: zusammen 1.8s cubic-bezier(.16, 1, .3, 1) both; }
     .k-kauen { --von: translate(0, -26px); }
     .k-schlucken { --von: translate(-24px, 14px); }
     .k-atmen { --von: translate(24px, 14px); }
-    .atmen-ganz { transform-origin: 200px 210px; animation: atmen 7s ease-in-out 1.8s infinite; }
     @keyframes zusammen { from { transform: var(--von); } to { transform: none; } }
-    @keyframes atmen { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
   }
 </style>

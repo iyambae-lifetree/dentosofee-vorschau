@@ -28,12 +28,12 @@ import { ueberMich, praxis, meta } from '../data/site';
         <h2 id="profil-titel" style="font-size:36px">Kurzprofil</h2>
         {ueberMich.werdegang.map((a) => <p>{a}</p>)}
         <ul class="profil" style="margin-top:22px">{ueberMich.kurzprofil.map((k) => <li>{k}</li>)}</ul>
-        <p class="hinweis" style="margin-top:22px">{praxis.berufLang}. {praxis.disclaimer}</p>
+        <p class="hinweis" style="margin-top:22px">{praxis.disclaimer}</p>
       </div>
     </div>
   </section>
   <section aria-label="Weitere Fotos">
-    <div class="wrap wege" style="grid-template-columns:repeat(3,1fr)">
+    <div class="wrap fotoreihe">
       <BildSlot name="praxisraum" beschreibung="Der Praxisraum in Frankfurt" />
       <BildSlot name="miryam-arbeit" beschreibung="Miryam in ihrer Praxis in Frankfurt" />
       <BildSlot name="balancer-hand" beschreibung="Ein Balancer aus weichem Silikon" />

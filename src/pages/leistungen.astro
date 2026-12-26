@@ -6,10 +6,10 @@ import { url } from '../lib/url';
 // Preisangaben je Leistung direkt aus der Preistabelle (§7.2), damit nichts doppelt gepflegt wird.
 const alleZeilen = preise.flatMap((g) => g.zeilen);
 const preisFuer: Record<string, string[]> = {
-  dentosophie: alleZeilen.filter((z) => z.leistung.startsWith('Dentosophie')).map((z) => `${z.leistung.replace('Dentosophie ', '')}: ${z.preis}`),
+  dentosophie: alleZeilen.filter((z) => z.leistung.startsWith('Dentosophie')).map((z) => `${z.leistung.replace('Dentosophie ', '')}:\u00a0${z.preis}`),
   zahnpflege: alleZeilen.filter((z) => z.leistung === 'Ganzheitliche Zahnpflege').map((z) => `${z.umfang}: ${z.preis}`),
-  dentcoat: alleZeilen.filter((z) => z.leistung.startsWith('Dentcoat')).map((z) => `${z.leistung.replace('Dentcoat ', '')}: ${z.preis}`),
-  bowen: alleZeilen.filter((z) => z.leistung.startsWith('Bowtech')).map((z) => `${z.leistung.replace('Bowtech / Bowen ', '')}: ${z.preis}`),
+  dentcoat: alleZeilen.filter((z) => z.leistung.startsWith('Dentcoat')).map((z) => `${z.leistung.replace('Dentcoat ', '')}:\u00a0${z.preis}`),
+  bowen: alleZeilen.filter((z) => z.leistung.startsWith('Bowtech')).map((z) => `${z.leistung.replace('Bowtech / Bowen ', '')}:\u00a0${z.preis}`),
   infrarot: alleZeilen.filter((z) => z.leistung.startsWith('Infrarot')).map((z) => `pro Anwendung: ${z.preis}`),
 };
 ---
