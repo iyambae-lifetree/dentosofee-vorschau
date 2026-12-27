@@ -3,7 +3,6 @@ import Basis from '../layouts/Basis.astro';
 import FaqAccordion from '../components/FaqAccordion.astro';
 import DreiFunktionen from '../components/DreiFunktionen.astro';
 import BuchungsLink from '../components/BuchungsLink.astro';
-import GingkoTrenner from '../components/GingkoTrenner.astro';
 import { dentosophie as d, faq, meta, cta } from '../data/site';
 import { url } from '../lib/url';
 
@@ -19,57 +18,55 @@ const faqJsonLd = {
 };
 ---
 <Basis titel={meta.dentosophie.titel} beschreibung={meta.dentosophie.beschreibung} brotkrumen={[{ name: 'Dentosophie', pfad: 'dentosophie/' }]} jsonld={[faqJsonLd]}>
-  <div class="seitenkopf">
-    <div class="wrap raster-2">
-      <div class="text">
-        <h1>Was ist <em>Dentosophie?</em></h1>
-        {d.einleitung.map((a) => <p>{a}</p>)}
-        <div class="knoepfe" style="margin-top:30px">
-          <BuchungsLink text={cta.button} />
-        </div>
-        <span class="hinweis-neu">{cta.hinweis}</span>
-      </div>
+  <div class="seitenkopf blau">
+    <div class="wrap paar">
       <div>
-        <DreiFunktionen />
+        <h1>Was ist Dentosophie?</h1>
+        {d.einleitung.map((a) => <p>{a}</p>)}
+        <div class="knoepfe"><BuchungsLink text={cta.button} /></div>
+        <small>{cta.hinweis}</small>
       </div>
+      <DreiFunktionen />
     </div>
   </div>
 
-  <section class="dento" aria-labelledby="balancer-titel">
-    <div class="wrap">
-      <div class="text">
-        <h2 id="balancer-titel">{d.balancerTitel}</h2>
-        <p>{d.balancerText}</p>
-        <h3>{d.kommenTitel}</h3>
-        <ul class="liste-weich">{d.kommen.map((k) => <li>{k}</li>)}</ul>
-        <p class="hinweis" style="margin-top:22px">{d.hinweis}</p>
-      </div>
-      <div class="text">
-        <h2>{d.ablaufTitel}</h2>
-        <ol class="weg-linie" style="margin-top:26px">
-          {d.ablauf.map((s, i) => (
-            <li class="schritt"><span class="kreis" aria-hidden="true">{i + 1}</span><h3 style="margin-top:0">{s.titel}</h3><p>{s.text}</p></li>
-          ))}
-        </ol>
+  <section aria-labelledby="balancer-titel">
+    <div class="wrap seitlich">
+      <h2 id="balancer-titel">{d.balancerTitel}</h2>
+      <p class="gross">{d.balancerText}</p>
+    </div>
+  </section>
+
+  <section class="ohne-oben" aria-labelledby="ablauf-titel">
+    <h2 class="wrap" id="ablauf-titel">{d.ablaufTitel}</h2>
+    <ol class="wrap ablauf">
+      {d.ablauf.map((s) => <li><h3>{s.titel}</h3><p>{s.text}</p></li>)}
+    </ol>
+  </section>
+
+  <section class="gelb" aria-labelledby="kommen-titel">
+    <div class="wrap seitlich">
+      <h2 id="kommen-titel">{d.kommenTitel}</h2>
+      <div>
+        <ul class="anliegen">{d.kommen.map((k) => <li>{k}</li>)}</ul>
+        <p class="hinweis">{d.hinweis}</p>
       </div>
     </div>
   </section>
 
   <section aria-labelledby="dauer-titel">
-    <div class="wrap text">
+    <div class="wrap seitlich">
       <h2 id="dauer-titel">{d.dauerTitel}</h2>
-      <ul class="dauer">
-        {d.dauer.map((x) => <li><h3>{x.wer}</h3><p>{x.text}</p></li>)}
-      </ul>
-      <p style="margin-top:22px">Was die Begleitung kostet, findest du bei den <a class="mehr" style="margin-top:0" href={url('preise/')}>Preisen</a>.</p>
+      <div>
+        <dl class="dauer">{d.dauer.map((x) => <div><dt>{x.wer}</dt><dd>{x.text}</dd></div>)}</dl>
+        <p>Was die Begleitung kostet, findest du bei den <a class="inline" href={url('preise/')}>Preisen</a>.</p>
+      </div>
     </div>
   </section>
 
-  <GingkoTrenner />
-
-  <section id="fragen" aria-labelledby="fragen-titel">
-    <div class="wrap schmal">
-      <div class="kopf" style="margin-bottom:20px"><h2 id="fragen-titel">{d.faqTitel}</h2></div>
+  <section id="fragen" class="ohne-oben" aria-labelledby="fragen-titel">
+    <div class="wrap seitlich">
+      <h2 id="fragen-titel">{d.faqTitel}</h2>
       <FaqAccordion fragen={faq} />
     </div>
   </section>

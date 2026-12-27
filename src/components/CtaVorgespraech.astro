@@ -1,17 +1,15 @@
 ---
-import { getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import { cta } from '../data/site';
 import BuchungsLink from './BuchungsLink.astro';
-import gemaelde from '../assets/miryam-005.jpg';
-
-// Miryams eigenes Gemälde als Grund der Einladung, abgedunkelt in Petrol
-const flaeche = await getImage({ src: gemaelde, width: 1600, format: 'webp', quality: 60 });
+import bild from '../assets/gemaelde-zellen.jpg';
 ---
-<section class="cta" aria-labelledby="cta-titel" style={`--gemaelde: url(${flaeche.src})`}>
-  <div class="wrap">
+<section class="einladung" aria-labelledby="cta-titel">
+  <div class="einladung-text">
     <h2 id="cta-titel">{cta.titel}</h2>
     <p>{cta.text}</p>
     <BuchungsLink text={cta.button} />
     <small>{cta.hinweis}</small>
   </div>
+  <Image src={bild} alt="" widths={[500, 800, 1000]} sizes="(max-width: 860px) 100vw, 50vw" />
 </section>

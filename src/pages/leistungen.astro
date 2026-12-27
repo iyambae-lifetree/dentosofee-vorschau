@@ -14,37 +14,34 @@ const preisFuer: Record<string, string[]> = {
 };
 ---
 <Basis titel={meta.leistungen.titel} beschreibung={meta.leistungen.beschreibung} brotkrumen={[{ name: 'Leistungen', pfad: 'leistungen/' }]}>
-  <div class="seitenkopf">
+  <div class="seitenkopf mint">
     <div class="wrap">
       <h1>Leistungen</h1>
-      <p class="lead">{leistungenEinleitung}</p>
+      <p class="gross">{leistungenEinleitung}</p>
     </div>
   </div>
 
-  <section class="ohne-oben">
+  <section>
     <div class="wrap">
       {leistungen.map((l, i) => (
-        <article id={l.id} class={['leistung', i === 0 && 'haupt', l.id === 'hausbesuche' && 'nachrangig'].filter(Boolean).join(' ')} aria-labelledby={`t-${l.id}`}>
-          <div>
-            <h2 id={`t-${l.id}`}>{l.titel}</h2>
-            {l.bald && <p style="margin-top:10px"><span class="bald">Bald verfügbar</span></p>}
-          </div>
+        <article id={l.id} class={i === 0 ? 'leistung haupt' : 'leistung'} aria-labelledby={`t-${l.id}`}>
+          <h2 id={`t-${l.id}`}>{l.titel}</h2>
           <div>
             {l.text.map((t) => <p>{t}</p>)}
             {l.id === 'infrarot' && <p>Die Infrarot-Anwendung kommt bald dazu.</p>}
-            {l.folgt && <p class="folgt" style="margin-top:8px">{l.folgt}</p>}
-            {l.zusatz && <div class="zusatz">{l.zusatz.map((z) => <p>{z}</p>)}</div>}
-            {preisFuer[l.id] && (
-              <p class="meta"><span class="preisinfo">{preisFuer[l.id].join(' · ')}</span></p>
-            )}
-            {/* TODO: Preis Fußmassage fehlt in der Spezifikation. Kein Preis erfinden. */}
-            {l.preisFolgt && <p class="meta"><span class="folgt">Preis folgt</span></p>}
+            {l.folgt && <p class="klein">{l.folgt}</p>}
+            {l.zusatz && l.zusatz.map((z) => <p>{z}</p>)}
             {l.link && <a class="mehr" href={url(l.link.pfad)}>{l.link.label}</a>}
           </div>
+          {/* TODO: Preis Fußmassage fehlt in der Spezifikation. Kein Preis erfinden. */}
+          <ul class="preisinfo">
+            {preisFuer[l.id]?.map((p) => <li>{p}</li>)}
+            {l.preisFolgt && <li class="klein">Preis folgt</li>}
+          </ul>
         </article>
       ))}
-      <p class="hinweis" style="margin-top:40px">{praxis.disclaimer}</p>
-      <p style="margin-top:28px"><a class="mehr" style="margin-top:0" href={url('preise/')}>Alle Preise ansehen</a></p>
+      <p class="hinweis">{praxis.disclaimer}</p>
+      <a class="mehr" href={url('preise/')}>Alle Preise ansehen</a>
     </div>
   </section>
 </Basis>

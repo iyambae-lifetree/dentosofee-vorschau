@@ -17,9 +17,9 @@ def status(u):
     except urllib.error.HTTPError as e: return e.code
 
 with sync_playwright() as p:
-    b = p.chromium.launch()
-    for breite, hoehe in [(1440, 900), (390, 844)]:
-        ctx = b.new_context(viewport={'width': breite, 'height': hoehe}, device_scale_factor=1)
+    b = p.chromium.launch(channel='chrome', headless=True)
+    for breite, hoehe in ([(int(x), 844 if int(x) < 800 else 900) for x in sys.argv[3].split(',')] if len(sys.argv) > 3 else [(1440, 900), (390, 844)]):
+        ctx = b.new_context(viewport={'width': breite, 'height': hoehe}, reduced_motion='reduce', device_scale_factor=1)
         for s in SEITEN:
             pg = ctx.new_page()
             schlecht = []
@@ -27,7 +27,7 @@ with sync_playwright() as p:
             pg.on('requestfailed', lambda r, sl=schlecht: sl.append(('failed', r.url)))
             pg.goto(BASIS + s, wait_until='networkidle')
             pg.evaluate('document.fonts.ready')
-            pg.evaluate('''async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,60));}window.scrollTo(0,0);}''')
+            pg.evaluate('''async()=>{for(let y=0;y<document.body.scrollHeight;y+=500){window.scrollTo(0,y);await new Promise(r=>setTimeout(r,30));}window.scrollTo(0,0);}''')
             pg.wait_for_load_state('networkidle'); pg.wait_for_timeout(300)
             name = NAMEN.get(s, s.strip('/'))
             info = pg.evaluate('''() => ({
